@@ -1,0 +1,131 @@
+/* Base layout */
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to right, #141515, #9e068c);
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Fixed header */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    /* height: 70px;*/
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 1px ;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 600;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Card container */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 30px;
+    width: 80%;
+    margin-top: 150px; /* Push below header */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    color: white;
+    transition: opacity 1s ease-in;
+}
+
+/* Textarea styling */
+textarea {
+    width: 90%;
+    height: 150px;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 10px;
+    resize: vertical;
+}
+
+/* Buttons */
+input[type="submit"], button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #0078D4;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin: 10px 5px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+input[type="submit"]:hover, button:hover {
+    background-color: #005a9e;
+    transform: scale(1.05);
+}
+
+/* Spinner and result */
+#spinner {
+    margin-top: 20px;
+    text-align: center;
+    font-weight: bold;
+    color: #fff;
+}
+
+#result {
+    margin-top: 20px;
+    opacity: 0;
+    transition: opacity 0.5s ease-in;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .card {
+        width: 95%;
+        padding: 20px;
+    }
+
+    textarea {
+        width: 100%;
+    }
+
+    input[type="submit"], button {
+        width: 100%;
+        margin: 10px 0;
+    }
+}
+
+.news-ticker {
+    position: absolute;
+    top: 80px; /* Push below header height */
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    z-index: 500; /* Above background, below card */
+    opacity: 0.4;
+    pointer-events: none; /* Prevent accidental clicks */
+}
+
+.ticker-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scrollTicker 30s linear infinite;
+    font-size: 20px;
+    color: rgb(251, 246, 246);
+    font-weight: bold;
+}
+
+@keyframes scrollTicker {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+

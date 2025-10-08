@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>News Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>BBC News Classifier 📰</h1>
+    </header>
+    <div class="news-ticker">
+    <div class="ticker-text">
+        Breaking News: ISRO launches climate satellite • India wins T20 World Cup • Govt announces digital literacy program • BBC News Classifier goes live 🚀
+    </div>
+</div>
+
+
+
+
+
+
+
+    <div class="card">
+        <form method="POST" onsubmit="showSpinner()">
+            <textarea name="news" placeholder="Paste your news article here..." required></textarea><br>
+            <input type="submit" value="Classify">
+            <button type="button" onclick="insertSample()">Use Sample Article</button>
+        </form>
+
+        <!-- Spinner Section -->
+        <div id="spinner" style="display: none;">
+            <img src="{{ url_for('static', filename='spinner.gif') }}" alt="Loading..." width="50">
+            <p>Classifying your news article...</p>
+        </div>
+
+        <!-- Prediction Result -->
+        {% if prediction %}
+            <div id="result">
+                <h3>Predicted Category: {{ prediction }}</h3>
+                {% if confidence %}
+                    <p>Confidence Score: {{ confidence }}</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
